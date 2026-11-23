@@ -125,6 +125,7 @@ sistema-chamados-ti/
 │   ├── tela-chamados.png
 │   └── tela-novo-chamado-mobile.png
 ├── docs/
+│   └── documentacao-herica.pdf
 └── README.md
 ```
 
@@ -142,6 +143,15 @@ sistema-chamados-ti/
 | João Vitor Oliveira Goncalves | [@euJonh](https://github.com/euJonh) | Status, prioridade e filtros |
 
 As responsabilidades e os perfis do GitHub serão atualizados conforme os demais integrantes enviarem suas informações.
+
+## Contribuições do grupo
+
+- **Igor Fagundes Batista:** compartilhou uma referência real de atendimento de TI e sugeriu a inclusão de prazo para as solicitações.
+- **Herica Franklin Ramalho:** elaborou a documentação final do projeto.
+- **Mateus Malezan Tasquetto:** desenvolveu o cadastro e o armazenamento dos chamados.
+- **Sheila Cristina Zanin:** desenvolveu a listagem dos chamados.
+- **João Vitor Oliveira Goncalves:** desenvolveu a pesquisa e os filtros por status e prioridade.
+- **Rafael Pereira Caires Pires:** desenvolveu o HTML e o CSS, organizou o GitHub e realizou a integração final.
 
 ## Divisão da Etapa 2
 
@@ -235,3 +245,4 @@ Os materiais de planejamento e desenvolvimento ficam na pasta [`docs`](docs/).
 - [Requisitos](docs/requisitos.md)
 - [Planejamento](docs/planejamento.md)
 - [Decisões do projeto](docs/decisoes.md)
+- [Documentação final - Herica Franklin Ramalho](docs/documentacao-herica.pdf)
