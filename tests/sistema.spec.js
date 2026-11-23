@@ -1,5 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
+const errosDasPaginas = new WeakMap();
+
 async function cadastrarChamado(page, dados) {
   await page.locator('a[href="#novo-chamado"]').click();
   await page.locator("#titulo").fill(dados.titulo);
@@ -11,9 +13,16 @@ async function cadastrarChamado(page, dados) {
 }
 
 test.beforeEach(async ({ page }) => {
+  const erros = [];
+  errosDasPaginas.set(page, erros);
+  page.on("pageerror", (erro) => erros.push(erro.message));
   await page.goto("/index.html");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+});
+
+test.afterEach(async ({ page }) => {
+  expect(errosDasPaginas.get(page)).toEqual([]);
 });
 
 test("cadastra e lista um chamado", async ({ page }) => {
@@ -31,6 +40,11 @@ test("cadastra e lista um chamado", async ({ page }) => {
   );
   await expect(page.locator('[data-prioridade="alta"]')).toHaveText("Alta");
   await expect(page.locator('[data-status="aberto"]')).toHaveText("Aberto");
+
+  await page.reload();
+  await expect(page.locator(".ticket-title")).toHaveText(
+    "Impressora sem conexão"
+  );
 });
 
 test("pesquisa e filtra chamados", async ({ page }) => {
@@ -78,6 +92,12 @@ test("edita prioridade e status", async ({ page }) => {
   await expect(page.locator('[data-status="em-atendimento"]')).toHaveText(
     "Em atendimento"
   );
+
+  await page.reload();
+  await expect(page.locator('[data-prioridade="alta"]')).toHaveText("Alta");
+  await expect(page.locator('[data-status="em-atendimento"]')).toHaveText(
+    "Em atendimento"
+  );
 });
 
 test("cancela a edição sem alterar o chamado", async ({ page }) => {
@@ -112,6 +132,11 @@ test("exclui somente após confirmação", async ({ page }) => {
 
   await page.locator('[data-action="excluir"]').click();
   await page.locator("#confirmar-exclusao").click();
+  await expect(page.locator(".tickets-table__empty")).toHaveText(
+    "Nenhum chamado cadastrado."
+  );
+
+  await page.reload();
   await expect(page.locator(".tickets-table__empty")).toHaveText(
     "Nenhum chamado cadastrado."
   );
