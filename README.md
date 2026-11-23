@@ -5,9 +5,9 @@
 Aplicação web para registrar e acompanhar solicitações de suporte técnico.
 
 <p>
-  <img alt="Status" src="https://img.shields.io/badge/status-em%20desenvolvimento-f59e0b?style=for-the-badge">
+  <img alt="Status" src="https://img.shields.io/badge/status-pronto%20para%20entrega-16a34a?style=for-the-badge">
   <img alt="Projeto Integrador" src="https://img.shields.io/badge/projeto-integrador-0B5CAD?style=for-the-badge">
-  <img alt="Etapa 2" src="https://img.shields.io/badge/etapa%202-desenvolvimento-7c3aed?style=for-the-badge">
+  <img alt="Etapa 2" src="https://img.shields.io/badge/etapa%202-concluida-16a34a?style=for-the-badge">
 </p>
 
 Projeto Integrador de **Boas Práticas de Desenvolvimento de Software**  
@@ -25,11 +25,11 @@ O projeto surgiu da necessidade de organizar solicitações de suporte de TI que
 
 A proposta é reunir essas solicitações em uma aplicação web onde seja possível cadastrar e acompanhar chamados, visualizar sua prioridade e atualizar o andamento do atendimento.
 
-A primeira etapa do Projeto Integrador foi dedicada ao planejamento. Nesta segunda etapa, o grupo está desenvolvendo a aplicação.
+A primeira etapa do Projeto Integrador foi dedicada ao planejamento. Nesta segunda etapa, o grupo concluiu a implementação da aplicação.
 
 ## Funcionalidades
 
-A primeira versão prevê:
+A primeira versão inclui:
 
 - cadastro de chamados;
 - listagem e consulta;
@@ -39,7 +39,7 @@ A primeira versão prevê:
 - pesquisa e filtros;
 - registro de prazo para atendimento.
 
-O fluxo principal será:
+O fluxo principal é:
 
 ```text
 Novo chamado
@@ -91,6 +91,15 @@ A versão publicada para testes está disponível no GitHub Pages:
 
 https://rafaelcairess.github.io/sistema-chamados-ti/
 
+Para executar os testes automatizados, instale as dependências de desenvolvimento e rode:
+
+```bash
+npm install
+npm test
+```
+
+A aplicação continua podendo ser usada sem instalação; as dependências são necessárias somente para os testes.
+
 ## Estrutura
 
 A estrutura poderá mudar conforme o desenvolvimento avançar.
@@ -98,16 +107,24 @@ A estrutura poderá mudar conforme o desenvolvimento avançar.
 ```text
 sistema-chamados-ti/
 ├── index.html
+├── package.json
+├── playwright.config.js
 ├── css/
 │   └── style.css
 ├── js/
+│   ├── acoes.js
 │   ├── app.js
 │   ├── filtros.js
 │   ├── listagem.js
-│   └── storage.js
+│   ├── storage.js
+│   └── validation.js
+├── tests/
+│   ├── capturas.spec.js
+│   └── sistema.spec.js
 ├── assets/
+│   ├── tela-chamados.png
+│   └── tela-novo-chamado-mobile.png
 ├── docs/
-├── CONTRIBUTING.md
 └── README.md
 ```
 
@@ -143,15 +160,17 @@ A implementação foi dividida em áreas para facilitar o desenvolvimento em gru
 
 A divisão poderá ser ajustada conforme o desenvolvimento e a disponibilidade dos integrantes.
 
+As funcionalidades que permaneceram pendentes foram concluídas durante a integração final para viabilizar a entrega.
+
 ## Integração entre as partes
 
 - O cadastro utiliza `#form-chamado` e salva os registros por meio de `js/app.js` e `js/storage.js`.
 - A listagem utiliza `#lista-chamados` e `#modelo-linha-chamado` por meio de `js/listagem.js`.
 - Os filtros utilizam `#busca-chamados`, `#filtro-status` e `#filtro-prioridade` por meio de `js/filtros.js`.
 - Os chamados ficam salvos no `localStorage` na chave `"chamados"`, como uma lista. Os filtros (`js/filtros.js`) disparam o evento `chamados:filtrados` no `document`, com a lista filtrada em `evento.detail.chamados`, e oferecem os rótulos `ROTULOS_STATUS` e `ROTULOS_PRIORIDADE` para os badges.
-- A edição deve utilizar `data-action="editar"` e `#cancelar-edicao`.
-- A exclusão deve utilizar `data-action="excluir"` e `#confirmacao-exclusao`.
-- Igor deve utilizar os campos com `required` e as mensagens `.form-field__error` para as validações.
+- A edição utiliza `data-action="editar"`, `#cancelar-edicao` e o formulário de cadastro.
+- A exclusão utiliza `data-action="excluir"` e `#confirmacao-exclusao` por meio de `js/acoes.js`.
+- As validações utilizam os campos com `required`, as mensagens `.form-field__error` e `js/validation.js`.
 
 ## Andamento
 
@@ -172,31 +191,41 @@ A divisão poderá ser ajustada conforme o desenvolvimento e a disponibilidade d
 - [x] Cadastro de chamados
 - [x] Armazenamento com LocalStorage
 - [x] Listagem dos chamados
-- [ ] Edição e exclusão
-- [ ] Status, prioridade e filtros
-- [ ] Validações
-- [ ] Testes
-- [ ] Captura das telas
-- [ ] Documentação final
-- [ ] Revisão do projeto
+- [x] Edição e exclusão
+- [x] Status, prioridade e filtros
+- [x] Validações
+- [x] Testes
+- [x] Captura das telas
+- [x] Documentação final
+- [x] Revisão do projeto
 - [ ] Segunda entrega
 
 ## Testes
 
-Durante o desenvolvimento serão verificados os principais fluxos da aplicação.
+Os principais fluxos foram verificados com testes automatizados no navegador.
 
-| Teste | Resultado esperado |
-| --- | --- |
-| Cadastro de chamado | O chamado deve ser salvo e exibido |
-| Campos obrigatórios vazios | O cadastro deve ser bloqueado |
-| Listagem | Os chamados salvos devem ser exibidos |
-| Edição | As alterações devem permanecer salvas |
-| Exclusão | O chamado deve ser removido |
-| Alteração de prioridade | A nova prioridade deve permanecer salva |
-| Alteração de status | O novo status deve permanecer salvo |
-| Pesquisa e filtros | Apenas os chamados correspondentes devem ser exibidos |
+| Teste | Resultado esperado | Resultado |
+| --- | --- | --- |
+| Cadastro de chamado | O chamado deve ser salvo e exibido | Aprovado |
+| Campos obrigatórios vazios | O cadastro deve ser bloqueado | Aprovado |
+| Listagem | Os chamados salvos devem ser exibidos | Aprovado |
+| Edição | As alterações devem permanecer salvas | Aprovado |
+| Exclusão | O chamado deve ser removido | Aprovado |
+| Alteração de prioridade | A nova prioridade deve permanecer salva | Aprovado |
+| Alteração de status | O novo status deve permanecer salvo | Aprovado |
+| Pesquisa e filtros | Apenas os chamados correspondentes devem ser exibidos | Aprovado |
 
-Os resultados serão registrados quando os testes forem realizados.
+Os sete testes automatizados estão em [`tests`](tests/) e foram executados com sucesso.
+
+## Capturas de tela
+
+### Lista de chamados
+
+![Lista de chamados](assets/tela-chamados.png)
+
+### Formulário em tela pequena
+
+![Formulário de novo chamado](assets/tela-novo-chamado-mobile.png)
 
 ## Documentação
 
