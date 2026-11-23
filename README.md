@@ -5,7 +5,7 @@
 Aplicação web para registrar e acompanhar solicitações de suporte técnico.
 
 <p>
-  <img alt="Status" src="https://img.shields.io/badge/status-pronto%20para%20entrega-16a34a?style=for-the-badge">
+  <img alt="Status" src="https://img.shields.io/badge/status-concluido-16a34a?style=for-the-badge">
   <img alt="Projeto Integrador" src="https://img.shields.io/badge/projeto-integrador-0B5CAD?style=for-the-badge">
   <img alt="Etapa 2" src="https://img.shields.io/badge/etapa%202-concluida-16a34a?style=for-the-badge">
 </p>
@@ -102,7 +102,7 @@ A aplicação continua podendo ser usada sem instalação; as dependências são
 
 ## Estrutura
 
-A estrutura poderá mudar conforme o desenvolvimento avançar.
+A estrutura final do projeto é:
 
 ```text
 sistema-chamados-ti/
@@ -208,7 +208,7 @@ As funcionalidades que permaneceram pendentes foram concluídas durante a integr
 - [x] Captura das telas
 - [x] Documentação final
 - [x] Revisão do projeto
-- [ ] Segunda entrega
+- [x] Segunda entrega
 
 ## Testes
 
